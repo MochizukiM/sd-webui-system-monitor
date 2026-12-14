@@ -1,0 +1,2 @@
+# Already included in Forge's requirements.txt; declared here for other A1111 forks.
+psutil>=5.9

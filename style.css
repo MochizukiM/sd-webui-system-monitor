@@ -1,0 +1,178 @@
+/* System monitor styles: three cells in one row above the Generate button. */
+.sysmon-panel {
+  --sysmon-bg: rgba(20, 22, 28, 0.94);
+  --sysmon-border: rgba(255, 255, 255, 0.12);
+  --sysmon-fg: #e9ecf1;
+  --sysmon-muted: #9aa3b2;
+  --sysmon-track: rgba(255, 255, 255, 0.10);
+  --sysmon-low: linear-gradient(90deg, #34d399, #4ade80);
+  --sysmon-mid: linear-gradient(90deg, #fbbf24, #f59e0b);
+  --sysmon-high: linear-gradient(90deg, #f87171, #ef4444);
+
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  width: 100%;
+  min-width: 0;
+  margin: 4px 0 6px;
+  color: var(--sysmon-fg);
+  font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  font-size: 11px;
+  line-height: 1.3;
+  background: var(--sysmon-bg);
+  border: 1px solid var(--sysmon-border);
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+  overflow: hidden;
+  user-select: none;
+}
+
+.sysmon-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 7px;
+  background: rgba(255, 255, 255, 0.045);
+  border-bottom: 1px solid var(--sysmon-border);
+}
+.sysmon-title { font-weight: 600; font-size: 11px; letter-spacing: 0.02em; }
+.sysmon-time {
+  margin-left: auto;
+  color: var(--sysmon-muted);
+  font-variant-numeric: tabular-nums;
+  font-size: 10px;
+}
+.sysmon-toggle {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 1px solid var(--sysmon-border);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--sysmon-fg);
+  font-size: 13px;
+  line-height: 14px;
+  cursor: pointer;
+}
+.sysmon-toggle:hover { background: rgba(255, 255, 255, 0.14); }
+
+.sysmon-panel.collapsed .sysmon-body { display: none; }
+.sysmon-panel.collapsed .sysmon-head { border-bottom: none; }
+
+.sysmon-body { padding: 5px 8px 6px; container-type: inline-size; }
+.sysmon-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 2fr;
+  gap: 9px;
+  align-items: start;
+}
+.sysmon-cell { min-width: 0; }
+.sysmon-cell + .sysmon-cell {
+  border-left: 1px solid var(--sysmon-border);
+  padding-left: 9px;
+}
+.sysmon-cell-head {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 15px;
+  margin-bottom: 3px;
+}
+.sysmon-group-title {
+  font-weight: 600;
+  font-size: 10px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sysmon-chips {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.sysmon-chip {
+  padding: 0 4px;
+  border-radius: 4px;
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+  background: rgba(255, 255, 255, 0.09);
+  color: var(--sysmon-muted);
+  white-space: nowrap;
+}
+.sysmon-chip.low { color: #6ee7b7; }
+.sysmon-chip.mid { color: #fcd34d; }
+.sysmon-chip.high { color: #fca5a5; }
+
+.sysmon-row {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) 42px;
+  align-items: center;
+  gap: 5px;
+  min-height: 15px;
+}
+.sysmon-cell-gpu .sysmon-row { grid-template-columns: 26px minmax(0, 1fr) 94px; }
+.sysmon-label { color: var(--sysmon-muted); font-size: 10px; }
+.sysmon-bar {
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--sysmon-track);
+  overflow: hidden;
+}
+.sysmon-fill {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.35s ease;
+}
+.sysmon-fill.low { background: var(--sysmon-low); }
+.sysmon-fill.mid { background: var(--sysmon-mid); }
+.sysmon-fill.high { background: var(--sysmon-high); }
+.sysmon-fill.na { background: rgba(255, 255, 255, 0.2); }
+.sysmon-value {
+  text-align: right;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sysmon-detail {
+  margin-top: 2px;
+  color: var(--sysmon-muted);
+  font-size: 9px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sysmon-gpu + .sysmon-gpu {
+  margin-top: 5px;
+  padding-top: 5px;
+  border-top: 1px solid var(--sysmon-border);
+}
+.sysmon-empty, .sysmon-error {
+  padding: 5px 0;
+  color: var(--sysmon-muted);
+  font-size: 10px;
+}
+.sysmon-error { color: #fca5a5; }
+
+/* Narrow panels: keep CPU/RAM side by side and move GPU to a full-width row. */
+@container (max-width: 600px) {
+  .sysmon-grid { grid-template-columns: 1fr 1fr; }
+  .sysmon-cell-gpu {
+    grid-column: 1 / -1;
+    border-left: 0;
+    padding-left: 0;
+    margin-top: 3px;
+    padding-top: 5px;
+    border-top: 1px solid var(--sysmon-border);
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  .sysmon-panel {
+    --sysmon-bg: rgba(28, 30, 36, 0.93);
+    --sysmon-fg: #f2f4f8;
+  }
+}
