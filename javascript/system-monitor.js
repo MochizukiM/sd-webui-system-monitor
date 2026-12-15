@@ -36,6 +36,10 @@
   const fmt = (value, digits = 0) =>
     value == null || !isFinite(value) ? "—" : Number(value).toFixed(digits);
   const pctText = (value) => (value == null || !isFinite(value) ? "—" : fmt(value) + "%");
+  const gpuName = (name) => String(name || "未知")
+    .replace(/\bNVIDIA\s+GeForce\s+/gi, "")
+    .replace(/\s+/g, " ")
+    .trim();
 
   const appRoot = () => (typeof gradioApp === "function" ? gradioApp() : document);
 
@@ -223,7 +227,7 @@
         return `
           <div class="sysmon-gpu">
             <div class="sysmon-cell-head">
-              <span class="sysmon-group-title">GPU ${esc(gpu.index)} · ${esc(gpu.name || "未知")}</span>
+              <span class="sysmon-group-title">GPU ${esc(gpu.index)} · ${esc(gpuName(gpu.name))}</span>
               <span class="sysmon-chips">${chips}</span>
             </div>
             ${rows}
