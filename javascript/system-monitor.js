@@ -191,11 +191,9 @@
     const process = data.process || {};
     const parts = [];
 
-    const freq = cpu.freq_mhz;
-    const freqText = freq == null || !isFinite(freq) ? "—" : (freq / 1000).toFixed(2) + " GHz";
     parts.push(cell(
       "CPU · " + (cpu.logical_cores || "—") + " 线程",
-      '<span class="sysmon-chip">频率 ' + esc(freqText) + "</span>",
+      "",
       metricRow("占用", cpu.percent, pctText(cpu.percent))
     ));
 
@@ -214,7 +212,7 @@
     if (!gpus.length) {
       gpuContent = '<div class="sysmon-empty">未检测到 GPU（需要 nvidia-smi / CUDA）</div>';
     } else {
-      gpuContent = gpus.map((gpu) => {
+      const cards = gpus.map((gpu) => {
         const chips = [
           chip("温度", gpu.temp, "°C", tempLevel(gpu.temp)),
           gpu.power != null ? chip("功耗", gpu.power, "W", "na") : "",
@@ -231,6 +229,10 @@
             ${rows}
           </div>`;
       }).join("");
+      const multi = gpus.length > 1 ? " sysmon-gpus-multi" : "";
+      const columns = Math.min(gpus.length, 2);
+      gpuContent = '<div class="sysmon-gpus' + multi +
+        '" style="grid-template-columns:repeat(' + columns + ',minmax(0,1fr))">' + cards + "</div>";
     }
     parts.push('<div class="sysmon-cell sysmon-cell-gpu">' + gpuContent + "</div>");
 

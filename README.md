@@ -1,6 +1,6 @@
 # SD WebUI System Monitor
 
-用于 [sd-webui-forge-classic](https://github.com/Haoming02/sd-webui-forge-classic)（neo / classic）的系统监控扩展：在文生图 / 图生图界面的预览按钮行与提示词输入框之间，以文字和横向柱状图显示 CPU 占用与频率、内存占用，以及 GPU 核心、显存占用和温度。
+用于 [sd-webui-forge-classic](https://github.com/Haoming02/sd-webui-forge-classic)（neo / classic）的系统监控扩展：在文生图 / 图生图界面的预览按钮行与提示词输入框之间，以文字和横向柱状图显示 CPU、内存占用，以及 GPU 核心、显存占用和温度。
 
 ## 安装
 
@@ -17,7 +17,7 @@ git clone https://github.com/MochizukiM/sd-webui-system-monitor.git
 
 ## 数据来源
 
-- CPU / 内存：`psutil`（Forge 自带）。CPU 频率取不到时显示 `—`。
+- CPU / 内存：`psutil`（Forge 自带）。
 - GPU：优先 `nvidia-smi`，不可用时回退 `pynvml` / CUDA；显存柱按已用 / 总量计算。
 - 无 NVIDIA 显卡时，利用率和温度可能显示为 `—`。
 

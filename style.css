@@ -145,11 +145,14 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.sysmon-gpu + .sysmon-gpu {
-  margin-top: 5px;
-  padding-top: 5px;
-  border-top: 1px solid var(--sysmon-border);
+.sysmon-gpus { display: grid; gap: 9px; }
+.sysmon-gpu { min-width: 0; }
+.sysmon-gpus-multi .sysmon-gpu + .sysmon-gpu {
+  border-left: 1px solid var(--sysmon-border);
+  padding-left: 9px;
 }
+.sysmon-gpus-multi .sysmon-row { grid-template-columns: 24px minmax(0, 1fr) 76px; }
+.sysmon-gpus-multi .sysmon-group-title { font-size: 9px; }
 .sysmon-empty, .sysmon-error {
   padding: 5px 0;
   color: var(--sysmon-muted);

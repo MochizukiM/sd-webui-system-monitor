@@ -258,12 +258,6 @@ def collect_stats():
     except Exception:
         process_rss = None
 
-    try:
-        cpu_freq = psutil.cpu_freq(percpu=False)
-        cpu_freq_mhz = round(float(cpu_freq.current), 1) if cpu_freq and cpu_freq.current else None
-    except Exception:
-        cpu_freq_mhz = None
-
     gpus = _nvidia_gpus() or _pynvml_gpus() or _torch_gpus() or []
 
     return {
@@ -272,7 +266,6 @@ def collect_stats():
         "cpu": {
             "percent": round(psutil.cpu_percent(interval=None), 1),
             "logical_cores": psutil.cpu_count(logical=True),
-            "freq_mhz": cpu_freq_mhz,
             "temp": round(cpu_temp, 1) if cpu_temp is not None else None,
             "temp_name": cpu_temp_name,
         },
